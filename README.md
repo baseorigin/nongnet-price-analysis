@@ -12,7 +12,7 @@
 
 원본 데이터 진단, 분석 조건 설정, 가격·물량 집계, 교차분석, 검산 및 Google Sheets 종합 대시보드 생성에 초점을 둔 시스템입니다. 개발·운영용 GAS 소스코드는 비공개로 관리합니다.
 
-### 02 · Agri Market Terminal
+### 02 · Agri Market Terminal 2.0
 
 **HTML · CSS · JavaScript | 인터랙티브 웹 대시보드**
 
@@ -24,7 +24,8 @@
 
 농산물 가격은 품목·품종·등급·거래단위·도매시장·산지·거래 시점에 따라 달라집니다.
 
-단순 평균가격이나 특정 날짜의 거래가격만으로는 거래조건의 차이를 충분히 설명하기 어렵습니다. 이에 농넷 원본 데이터의 구조와 단위를 먼저 점검하고, 분석 조건을 설정한 뒤 가격·물량·거래 흐름을 단계적으로 확인할 수 있는 워크플로우를 설계했습니다.
+단순 평균가격이나 특정 날짜의 거래가격만으로는 거래조건의 차이를 충분히 설명하기 어렵습니다. 
+이에 농넷 원본 데이터의 구조와 단위를 먼저 점검하고, 분석 조건을 설정한 뒤 가격·물량·거래 흐름을 단계적으로 확인할 수 있는 워크플로우를 설계했습니다.
 
 본 프로젝트는 농넷 데이터를 자동으로 수집하는 크롤러가 아닙니다. 사용자가 농넷에서 직접 내려받은 거래자료를 분석합니다.
 
@@ -114,9 +115,9 @@ flowchart LR
 
 ---
 
-## 02. Agri Market Terminal
+## 02. Agri Market Terminal 2.0
 
-**Interactive Agricultural Market Dashboard**
+**Agricultural Market Intelligence Dashboard · Light Edition**
 
 Agri Market Terminal은 농산물 도매시장 거래 데이터를 웹브라우저에서 직접 탐색하고 시각화할 수 있도록 제작한 인터랙티브 교육용 웹앱입니다.
 
@@ -124,41 +125,63 @@ Agri Market Terminal은 농산물 도매시장 거래 데이터를 웹브라우�
 
 ![Agri Market Terminal Dashboard](dashboard-preview.png)
 
-*공개용 초기 화면 미리보기입니다. 실제 분석 결과는 사용자가 업로드한 거래자료에 따라 달라집니다.*
+공개용 초기 화면 미리보기입니다. 이미지에는 이전 버전의 화면이 포함될 수 있습니다. 실제 분석 결과는 사용자가 업로드한 거래자료에 따라 달라집니다.
 
 ### Key Features
 
-**Market Overview**
+**Data Preparation & Validation**
 
-- 총 거래금액과 거래기록 등 주요 지표 확인
-- 도매시장별 거래 현황 비교
-- 분석 조건에 따른 지표 갱신
+- Excel(.xlsx, .xls)·CSV·TSV·JSON 파일 업로드 및 브라우저 내 데이터 처리
+- 원본 워크시트 선택, 헤더 탐색, 자동·수동 컬럼 매핑
+- 결측·음수·중복 의심 거래행 진단 및 분석 범위 확인
+- 품목·품종·시장·산지·등급·거래단위·기간별 필터
+
+**Market Overview & Comparison**
+
+- Market Watchlist: 시장별 거래금액 및 구성비 탐색
+- 단일 시장 분석 및 두 도매시장 간 동일 품목·거래규격 가격 비교
+- 거래금액·거래물량 추이, 주요 KPI 및 선택일 거래구조 확인
+- Executive Insights: 선택 조건에 따른 규칙 기반 핵심 분석 포인트
 
 **Interactive Visualization**
 
-- 기간별 거래 추이 및 시장별 거래 현황 차트
-- 도매시장 × 거래일 Market Matrix 탐색
-- 산지별 거래 분포와 시장별 비교
+| Visualization | Analysis |
+| --- | --- |
+| Line Chart | 일별 대표단가 및 시장 간 가격 변화 비교 |
+| Bar Chart | 일별 거래금액·물량 변화 탐색 |
+| Market Matrix (Heatmap) | 시장 × 거래일, 시장 × 산지 거래 집중도 |
+| Market Flow (Sankey) | 출하 산지 → 도매시장 거래 연결 구조, TOP 3 / 5 / 10 및 기타 표시 선택 |
+| Market Structure (Treemap) | 시장·산지·품종·등급·거래규격별 거래 규모와 구성비 |
 
-**Data Exploration**
+히트맵·산키·트리맵은 거래금액 또는 거래기록 건수를 기준으로 탐색할 수 있으며, 선택 항목의 상세정보 확인 및 필터 연동을 지원합니다. 
+산키 차트의 기본 표시 범위는 TOP 5이며, 기타 항목을 숨겼을 때 전체 대비 표시 비중을 제공합니다.
 
-- Excel·CSV 파일 업로드
-- 기간·시장·산지별 필터
+**Detail Analysis**
+
 - 시장별 비교·산지별 분석·일별 집계·원본 거래행 확인
+- 원본 행 검색 및 페이지 단위 조회
 - 필터 결과 CSV 다운로드
+
+### Analysis Principles
+
+- 대표단가는 동일 품목·거래규격에서 금액과 양수 물량이 모두 유효한 동일 거래행을 대상으로 거래금액 합계 ÷ 거래물량 합계로 산출합니다. 물량의 실제 측정단위는 원본 정의를 별도로 확인해야 합니다.
+- 산키 및 트리맵의 거래금액 시각화는 양수 거래금액 합계를 기준으로 하며, 순거래금액과 음수·결측 거래 정보를 별도로 안내합니다. 따라서 기존 KPI의 순거래금액과 시각화 합계가 다를 수 있습니다.
+- 산키는 산지와 도매시장 간 거래 연결 구조이며 실제 운송 경로나 물류 이동 이력을 나타내지 않습니다.
+- Executive Insights는 데이터 집계 규칙 기반이며, 외부 AI API를 호출하는 기능이 아닙니다.
 
 ### Getting Started
 
-1. [농넷](https://www.nongnet.or.kr/)에서 분석할 농산물 거래자료를 다운로드합니다.
+1. [nongnet](https://www.nongnet.or.kr/)에서 분석할 농산물 거래자료를 다운로드합니다.
 2. 저장소의 [`index.html`](index.html)을 다운로드해 웹브라우저에서 엽니다.
-3. **Excel / CSV 업로드** 기능으로 거래자료를 불러옵니다.
-4. 분석 기간·시장·산지 조건을 설정하고 결과를 탐색합니다.
+3. 파일 업로드 기능으로 거래자료를 불러오고 원본 시트 및 컬럼 매핑을 확인합니다.
+4. 분석 조건을 설정하고 시장 비교, 교차분석 및 거래구조를 탐색합니다.
+5. 필요한 경우 필터 결과를 CSV로 다운로드합니다.
 
 **[웹앱 HTML 파일 보기](index.html)**
 
-GitHub Pages를 통한 직접 실행 링크는 배포 설정 후 추가할 예정입니다.
+GitHub Pages를 통한 직접 실행 링크는 배포 주소 확인 후 추가합니다.
 
-공개 버전에는 농넷 원본 거래행을 내장하지 않았습니다. 사용자가 업로드한 자료의 형식에 따라 일부 기능이 제한될 수 있습니다.
+공개 버전에는 농넷 원본 거래행을 내장하지 않았습니다. 외부 CDN 라이브러리를 사용하므로 인터넷 연결이 필요하며, 입력 파일의 구조 및 품질에 따라 일부 기능이 제한될 수 있습니다.
 
 ---
 
@@ -166,7 +189,7 @@ GitHub Pages를 통한 직접 실행 링크는 배포 설정 후 추가할 예�
 
 **Data Analysis & Automation** · Google Apps Script, Google Sheets, JavaScript
 
-**Interactive Dashboard** · HTML, CSS, JavaScript
+**Interactive Dashboard** · HTML, CSS, JavaScript, SheetJS, Chart.js, Apache ECharts
 
 **Data & Interpretation** · Nongnet export data, ChatGPT(분석 결과 해석 및 교차검증 지원)
 
@@ -214,11 +237,12 @@ GitHub Pages를 통한 직접 실행 링크는 배포 설정 후 추가할 예�
 - 내부 개발 작업자료
 - 농넷 원본 거래 데이터
 
-공개 저장소라는 사실만으로 별도의 수정·재배포·상업적 이용 허가가 부여되는 것은 아닙니다. 별도 라이선스가 명시되지 않은 경우 관련 저작권법에 따릅니다.
+공개 저장소라는 사실만으로 별도의 수정·재배포·상업적 이용 허가가 부여되는 것은 아닙니다. 
+별도 라이선스가 명시되지 않은 경우 관련 저작권법에 따릅니다.
 
 ---
 
-**Developed by baseorigin**  
+Developed by baseorigin  
 Agricultural Data Analytics · AI Transformation · Business Innovation
 
 © 2026 baseorigin. All rights reserved.
