@@ -6,7 +6,7 @@
 
 본 프로젝트에서는 **두 가지 독립적인 분석 도구**를 개발했습니다. 두 도구는 농넷 거래자료를 활용하지만 분석 환경과 구현 방식이 서로 다릅니다.
 
-### 01 · Data Analysis Workflow
+### 01 · Data Analysis Workflo
 
 **Google Apps Script · Google Sheets | 데이터 분석 자동화**
 
